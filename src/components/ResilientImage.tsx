@@ -31,11 +31,13 @@ export function ResilientImage({
 
   return (
     <img
-      src={src}
-      alt={alt}
-      referrerPolicy="no-referrer"
-      onError={() => setErrored(true)}
-      className={className}
-    />
+  src={src.startsWith('/')
+    ? `${import.meta.env.BASE_URL}${src.slice(1)}`
+    : src}
+  alt={alt}
+  referrerPolicy="no-referrer"
+  onError={() => setErrored(true)}
+  className={className}
+/>
   );
 }
